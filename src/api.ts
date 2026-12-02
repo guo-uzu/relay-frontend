@@ -1,6 +1,4 @@
-const BASE = import.meta.env.NODE_ENV
-  ? "/api/v1"
-  : "http://localhost:3000/api/v1";
+const BASE = "/api/v1";
 
 export class ApiError extends Error {
   status: number;
