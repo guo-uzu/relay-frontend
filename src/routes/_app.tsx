@@ -11,7 +11,8 @@ export const Route = createFileRoute('/_app')({
   beforeLoad: async ({ context: { queryClient }, location }) => {
     const session = await queryClient.ensureQueryData(sessionQuery)
     if (!session) throw redirect({ to: '/login', search: { next: location.href } })
-    const [org] = await queryClient.ensureQueryData(orgsQuery)
+    const orgs = await queryClient.ensureQueryData(orgsQuery)
+    const org = orgs.find((o) => o.id === session.session.activeOrganizationId) ?? orgs[0]
     if (!org) throw redirect({ to: '/onboarding' })
     const full = await queryClient.ensureQueryData(orgQuery(org.id))
     const role = full.members.find((m) => m.userId === session.user.id)?.role ?? 'member'
@@ -53,6 +54,7 @@ function Shell() {
           <Link to="/dashboard"><Icon name="dashboard" size={19} />{t('nav.dashboard')}</Link>
           <Link to="/sheets"><Icon name="table" size={19} />{t('nav.data')}</Link>
           {isAdmin && <Link to="/team"><Icon name="users" size={19} />{t('nav.team')}</Link>}
+          <Link to="/organizations"><Icon name="building" size={19} />{t('nav.orgs')}</Link>
         </nav>
         <div className="foot">
           <LangToggle />

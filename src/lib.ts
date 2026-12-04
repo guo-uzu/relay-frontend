@@ -27,3 +27,5 @@ export const toastError = (e: unknown) => toast.error(errorText(e))
 // Internal row key the backend requires in every sheet; never shown in forms. Cells match headers by position, so hide it, never drop it.
 export const ID_HEADER = '_id'
 export const fold = (s: string) => [...s].map((c) => [...c.normalize('NFD')][0]!).join('').toLowerCase()
+export const orgSlug = (name: string) => `${fold(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${crypto.randomUUID().slice(0, 6)}`
+export const MAX_ORGS = 3 // must match organizationLimit in relay-backend/src/lib/auth.ts

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -16,10 +17,18 @@ export const Route = createFileRoute('/_app/sheets/')({
 
 function Sheets() {
   const { t } = useTranslation()
-  const { orgId, isAdmin } = Route.useRouteContext()
+  const { orgId, isAdmin, role } = Route.useRouteContext()
   const { data: sheets } = useSuspenseQuery(sheetsQuery(orgId))
   const qc = useQueryClient()
   const importSheet = useImportSheet(orgId)
+  const [scriptKey, setScriptKey] = useState<string | null>(null)
+  const genKey = useMutation({
+    // Better Auth api-key plugin: org-owned key; the plain key is returned only once
+    mutationFn: () => api<{ key: string }>('/auth/api-key/create', { organizationId: orgId, name: 'apps-script' }),
+    onSuccess: (r) => setScriptKey(r.key),
+    onError: toastError,
+  })
+  const copy = (text: string) => navigator.clipboard.writeText(text).then(() => toast.success(t('script.copied')), () => toast.error(t('org.copyFailed')))
   const connect = useMutation({
     mutationFn: (f: FormData) => {
       const raw = String(f.get('sheetId')).trim()
@@ -70,6 +79,25 @@ function Sheets() {
             <label>{t('sheets.tab')}<input className="rl-field-input" name="tab" required /></label>
             <button className="rl-btn rl-btn-primary" type="submit" disabled={connect.isPending}>{t('sheets.connectSubmit')}</button>
           </form>
+        </section>
+      )}
+      {role === 'owner' && (
+        <section className="panel rise" style={{ '--i': 3 } as React.CSSProperties}>
+          <h2>{t('script.title')}</h2>
+          <p className="hint">{t('script.hint')}</p>
+          <div className="form" style={{ marginTop: 16 }}>
+            <label>{t('script.orgId')}<input className="rl-field-input" readOnly value={orgId} onFocus={(e) => e.currentTarget.select()} /></label>
+            <button type="button" className="rl-btn" onClick={() => copy(orgId)}>{t('script.copyOrgId')}</button>
+            {scriptKey ? (
+              <>
+                <label>{t('script.key')}<input className="rl-field-input" readOnly value={scriptKey} onFocus={(e) => e.currentTarget.select()} /></label>
+                <p className="hint">{t('script.once')}</p>
+                <button type="button" className="rl-btn rl-btn-primary" onClick={() => copy(scriptKey)}>{t('script.copyKey')}</button>
+              </>
+            ) : (
+              <button type="button" className="rl-btn rl-btn-primary" disabled={genKey.isPending} onClick={() => genKey.mutate()}>{t('script.generate')}</button>
+            )}
+          </div>
         </section>
       )}
     </>

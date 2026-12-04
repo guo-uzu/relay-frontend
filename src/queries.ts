@@ -1,12 +1,12 @@
 import { queryOptions } from '@tanstack/react-query'
 import { api } from './api'
-import type { Dashboard, HeaderConfig, Org, RowsResult, SheetSummary, Session, TableSearch } from './types'
+import type { Dashboard, HeaderConfig, Org, OrgSummary, RowsResult, SheetSummary, Session, TableSearch } from './types'
 
 export const PAGE_SIZE = 20
 
 export const sessionQuery = queryOptions({ queryKey: ['session'], queryFn: () => api<Session>('/auth/get-session') })
 
-export const orgsQuery = queryOptions({ queryKey: ['orgs'], queryFn: () => api<{ id: string }[]>('/auth/organization/list') })
+export const orgsQuery = queryOptions({ queryKey: ['orgs'], queryFn: () => api<OrgSummary[]>('/auth/organization/list') })
 
 export const orgQuery = (orgId: string) =>
   queryOptions({ queryKey: ['org', orgId], queryFn: () => api<Org>(`/auth/organization/get-full-organization?organizationId=${orgId}`) })

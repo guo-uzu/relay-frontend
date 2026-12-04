@@ -2,6 +2,7 @@ import type { en } from './en'
 
 export const es: Record<keyof typeof en, string> = {
   'nav.dashboard': 'Panel', 'nav.data': 'Datos', 'nav.team': 'Equipo', 'nav.signOut': 'Cerrar sesión', 'lang.label': 'Idioma',
+  'nav.orgs': 'Organizaciones', 'orgs.title': 'Organizaciones', 'orgs.subtitle': 'Cambia entre tus organizaciones, crea nuevas o elimínalas.', 'orgs.yours': 'Tus organizaciones', 'orgs.current': 'Actual', 'orgs.switch': 'Cambiar', 'orgs.switched': 'Ahora trabajas en {{name}}', 'orgs.delete': 'Eliminar', 'orgs.confirmDelete': '¿Eliminar {{name}}? Se borrarán sus miembros, invitaciones y hojas. No se puede deshacer.', 'orgs.deleted': '{{name}} eliminada', 'orgs.create': 'Nueva organización', 'orgs.name': 'Nombre de la organización', 'orgs.createSubmit': 'Crear organización', 'orgs.created': '{{name}} creada',
   'auth.headline': 'Tus hojas de cálculo, con búsqueda para todo el equipo.',
   'auth.sub': 'Conecta una hoja de Google, impórtala una vez y encuentra cualquier fila en segundos.',
   'auth.signIn': 'Iniciar sesión', 'auth.signUp': 'Crear cuenta', 'auth.email': 'Correo electrónico', 'auth.password': 'Contraseña', 'auth.name': 'Nombre completo',
@@ -46,4 +47,7 @@ export const es: Record<keyof typeof en, string> = {
   'team.sent': 'Invitación enviada a {{email}}', 'team.noPending': 'No hay invitaciones pendientes.',
   'error.generic': 'Algo salió mal. Inténtalo de nuevo.', 'error.INVALID_EMAIL_OR_PASSWORD': 'Correo o contraseña incorrectos.',
   'error.USER_ALREADY_EXISTS': 'Ya existe una cuenta con este correo.', 'error.loading': 'No se pudo cargar esta página.',
+  'orgs.confirmTitle': '¿Eliminar organización?', 'orgs.cancel': 'Cancelar', 'orgs.limit': 'Puedes pertenecer a {{max}} organizaciones como máximo. Sal de una o elimínala para crear otra.', 'orgs.owner': 'Propietario',
+  'error.YOU_HAVE_REACHED_THE_MAXIMUM_NUMBER_OF_ORGANIZATIONS': 'Ya perteneces al máximo de 3 organizaciones.', 'error.YOU_ARE_NOT_ALLOWED_TO_DELETE_THIS_ORGANIZATION': 'Solo el propietario puede eliminar esta organización.',
+  'script.title': 'Conexión con Apps Script', 'script.hint': 'Pega el ID de la organización y una clave en CONFIG del Apps Script de la hoja para que sus cambios lleguen a Relay.', 'script.orgId': 'ID de la organización', 'script.key': 'Clave del script', 'script.generate': 'Generar clave del script', 'script.once': 'Cópiala ahora: solo se muestra una vez. Generar otra no revoca esta.', 'script.copyOrgId': 'Copiar ID de la organización', 'script.copyKey': 'Copiar clave', 'script.copied': 'Copiado',
 }

@@ -1,5 +1,6 @@
 export const en = {
   'nav.dashboard': 'Dashboard', 'nav.data': 'Data', 'nav.team': 'Team', 'nav.signOut': 'Sign out', 'lang.label': 'Language',
+  'nav.orgs': 'Organizations', 'orgs.title': 'Organizations', 'orgs.subtitle': 'Switch between your organizations, create new ones or delete them.', 'orgs.yours': 'Your organizations', 'orgs.current': 'Current', 'orgs.switch': 'Switch', 'orgs.switched': 'Switched to {{name}}', 'orgs.delete': 'Delete', 'orgs.confirmDelete': 'Delete {{name}}? Its members, invitations and sheets will be removed. This cannot be undone.', 'orgs.deleted': '{{name}} deleted', 'orgs.create': 'New organization', 'orgs.name': 'Organization name', 'orgs.createSubmit': 'Create organization', 'orgs.created': '{{name}} created',
   'auth.headline': 'Your spreadsheets, searchable by the whole team.',
   'auth.sub': 'Connect a Google Sheet, import it once, and find any row in seconds.',
   'auth.signIn': 'Sign in', 'auth.signUp': 'Create account', 'auth.email': 'Email', 'auth.password': 'Password', 'auth.name': 'Full name',
@@ -44,4 +45,7 @@ export const en = {
   'team.sent': 'Invitation sent to {{email}}', 'team.noPending': 'No pending invitations.',
   'error.generic': 'Something went wrong. Try again.', 'error.INVALID_EMAIL_OR_PASSWORD': 'Wrong email or password.',
   'error.USER_ALREADY_EXISTS': 'An account with this email already exists.', 'error.loading': 'Could not load this page.',
+  'orgs.confirmTitle': 'Delete organization?', 'orgs.cancel': 'Cancel', 'orgs.limit': 'You can belong to up to {{max}} organizations. Leave or delete one to create another.', 'orgs.owner': 'Owner',
+  'error.YOU_HAVE_REACHED_THE_MAXIMUM_NUMBER_OF_ORGANIZATIONS': 'You already belong to the maximum of 3 organizations.', 'error.YOU_ARE_NOT_ALLOWED_TO_DELETE_THIS_ORGANIZATION': 'Only the owner can delete this organization.',
+  'script.title': 'Apps Script connection', 'script.hint': 'Paste the organization ID and a key into CONFIG in the sheet’s Apps Script so its changes reach Relay.', 'script.orgId': 'Organization ID', 'script.key': 'Script key', 'script.generate': 'Generate script key', 'script.once': 'Copy it now: it is shown only once. Generating another one does not revoke this one.', 'script.copyOrgId': 'Copy organization ID', 'script.copyKey': 'Copy key', 'script.copied': 'Copied',
 } as const

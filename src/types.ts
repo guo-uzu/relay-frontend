@@ -49,6 +49,8 @@ export type Org = {
   members: { id: string; userId: string; role: Role; user: { name: string; email: string } }[]
   invitations: { id: string; email: string; role: Role; status: string; expiresAt: string }[]
 }
-export type Session = { user: { id: string; name: string; email: string } } | null
+export type Session = { user: { id: string; name: string; email: string }; session: { activeOrganizationId?: string | null } } | null
+
+export type OrgSummary = { id: string; name: string; slug: string }
 
 export const EMPTY_SEARCH: TableSearch = { terms: [], mode: 'and', filters: [], fmode: 'and', dir: 'asc', page: 1 }

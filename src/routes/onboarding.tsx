@@ -2,7 +2,7 @@ import { createFileRoute, redirect, useRouter } from '@tanstack/react-router'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { api } from '../api'
-import { fold, toastError } from '../lib'
+import { orgSlug, toastError } from '../lib'
 import { orgsQuery, sessionQuery } from '../queries'
 
 export const Route = createFileRoute('/onboarding')({
@@ -16,7 +16,7 @@ export const Route = createFileRoute('/onboarding')({
     const create = useMutation({
       mutationFn: (name: string) =>
         // Better Auth needs a unique slug; the suffix avoids collisions between same-named orgs.
-        api('/auth/organization/create', { name, slug: `${fold(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${crypto.randomUUID().slice(0, 6)}` }),
+        api('/auth/organization/create', { name, slug: orgSlug(name) }),
       onSuccess: async () => {
         router.options.context.queryClient.clear()
         await router.navigate({ to: '/dashboard' })

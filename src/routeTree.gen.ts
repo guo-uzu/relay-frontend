@@ -15,6 +15,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppOrganizationsRouteImport } from './routes/_app/organizations'
 import { Route as AppTeamRouteImport } from './routes/_app/team'
 import { Route as AcceptInvitationIdRouteImport } from './routes/accept-invitation.$id'
 import { Route as AppSheetsIndexRouteImport } from './routes/_app/sheets/index'
@@ -49,6 +50,11 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AppRoute,
 } as any)
+const AppOrganizationsRoute = AppOrganizationsRouteImport.update({
+  id: '/organizations',
+  path: '/organizations',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppTeamRoute = AppTeamRouteImport.update({
   id: '/team',
   path: '/team',
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
   '/dashboard': typeof AppDashboardRoute
+  '/organizations': typeof AppOrganizationsRoute
   '/team': typeof AppTeamRoute
   '/accept-invitation/$id': typeof AcceptInvitationIdRoute
   '/sheets/$sheetId': typeof AppSheetsSheetIdRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
   '/dashboard': typeof AppDashboardRoute
+  '/organizations': typeof AppOrganizationsRoute
   '/team': typeof AppTeamRoute
   '/accept-invitation/$id': typeof AcceptInvitationIdRoute
   '/sheets/$sheetId': typeof AppSheetsSheetIdRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
   '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/organizations': typeof AppOrganizationsRoute
   '/_app/team': typeof AppTeamRoute
   '/accept-invitation/$id': typeof AcceptInvitationIdRoute
   '/_app/sheets/$sheetId': typeof AppSheetsSheetIdRoute
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/dashboard'
+    | '/organizations'
     | '/team'
     | '/accept-invitation/$id'
     | '/sheets/$sheetId'
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/dashboard'
+    | '/organizations'
     | '/team'
     | '/accept-invitation/$id'
     | '/sheets/$sheetId'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/_app/dashboard'
+    | '/_app/organizations'
     | '/_app/team'
     | '/accept-invitation/$id'
     | '/_app/sheets/$sheetId'
@@ -195,6 +207,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/organizations': {
+      id: '/_app/organizations'
+      path: '/organizations'
+      fullPath: '/organizations'
+      preLoaderRoute: typeof AppOrganizationsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/team': {
       id: '/_app/team'
       path: '/team'
@@ -228,6 +247,7 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppDashboardRoute: typeof AppDashboardRoute
+  AppOrganizationsRoute: typeof AppOrganizationsRoute
   AppTeamRoute: typeof AppTeamRoute
   AppSheetsSheetIdRoute: typeof AppSheetsSheetIdRoute
   AppSheetsIndexRoute: typeof AppSheetsIndexRoute
@@ -235,6 +255,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppDashboardRoute: AppDashboardRoute,
+  AppOrganizationsRoute: AppOrganizationsRoute,
   AppTeamRoute: AppTeamRoute,
   AppSheetsSheetIdRoute: AppSheetsSheetIdRoute,
   AppSheetsIndexRoute: AppSheetsIndexRoute,
